@@ -66,10 +66,6 @@
   --color-band-dim: #6d88b0;
   --color-band-line: #1a2c47;
 
-  /* Logo artwork */
-  --color-logo-bg: #0e1c33;
-  --color-logo-fg: #ffffff;
-
   /* Status (used by the dashboard preview only) */
   --color-success: #0f7a53;
   --color-success-soft: #e6f5ee;
@@ -111,9 +107,6 @@
   --color-band-body: #92a9c8;
   --color-band-dim: #6b80a0;
   --color-band-line: #16243c;
-
-  --color-logo-bg: #dce8f8;
-  --color-logo-fg: #0e1c33;
 
   --color-success: #4ec49a;
   --color-success-soft: #10312a;

@@ -58,7 +58,8 @@ English objects — no logic, no styling.
 index.html                      page shell, SEO tags, fonts, the no-flash theme script
 vite.config.js                  build setup + fills SEO tags from brand.js
 public/
-  favicon.svg                   browser tab icon
+  favicon.png                   browser tab icon (the QT monogram)
+  qt-mark.png                   the QT monogram used by the in-page logo
   og-cover.svg                  image shown when the page is shared on WhatsApp etc.
   help.html privacy.html terms.html   the three static pages linked from the footer
 src/
@@ -103,11 +104,11 @@ Graph URL and the footer copyright all follow. Nothing else needs touching.
 
 ### 5.2 Replace the logo
 
-The logo is drawn as SVG so it stays sharp on every screen and costs nothing to download.
-Edit `src/components/ui/Logo.jsx` — it is a small shape plus the wordmark text. It uses
-`--color-logo-bg` / `--color-logo-fg` so it flips automatically in dark mode; keep those
-variables or the logo disappears on one theme. Also replace `public/favicon.svg` and
-`public/og-cover.svg` to match.
+The brand mark is the QT Tech Solutions monogram, supplied on a white plate as
+`public/qt-mark.png` (in-page, `src/components/ui/Logo.jsx`) and `public/favicon.png`
+(tab icon, linked from all seven HTML entry points). `public/og-cover.svg` embeds the
+same mark as base64 so the share card stays self-contained. The wordmark next to the
+mark still comes from `brand.name`, so renaming the product does not need the art touched.
 
 ### 5.3 Change any wording
 

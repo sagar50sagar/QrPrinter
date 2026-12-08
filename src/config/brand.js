@@ -16,7 +16,7 @@ export const brand = {
   supportEmail: 'support@example.com',
   ogImage: '/og-cover.svg',
   themeColor: '#0e1c33',
-  copyrightName: 'QrPrinter',
+  copyrightName: 'QT Tech Solutions',
 }
 
 export const nav = [
