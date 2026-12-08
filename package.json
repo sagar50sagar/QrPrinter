@@ -3,7 +3,13 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "workspaces": [
+    "server"
+  ],
   "scripts": {
+    "start": "node server/src/index.js",
+    "migrate": "npm run migrate --workspace server",
+    "seed:admin": "npm run seed:admin --workspace server",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
