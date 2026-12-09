@@ -29,6 +29,25 @@ export function createApp() {
   // JSON bodies (agent, panel, auth) are small; uploads go through multer.
   app.use(express.json({ limit: '1mb' }))
 
+  // Only the marketing page belongs in a search index. A /s/<token> upload link or
+  // a panel URL that reaches Google's index is a customer's document, so the app
+  // paths are disallowed *and* answered with noindex in case a link is followed.
+  // Registered before every route: Express applies middleware in order.
+  const appPaths = ['/panel', '/admin', '/s', '/api', '/documents', '/agent', '/download']
+  const isAppPath = (p) => appPaths.some((a) => p === a || p.startsWith(`${a}/`))
+  app.use((req, res, next) => {
+    if (isAppPath(req.path)) res.setHeader('X-Robots-Tag', 'noindex, nofollow')
+    next()
+  })
+  app.get('/robots.txt', (req, res) => {
+    res.type('text/plain').send([
+      'User-agent: *',
+      'Allow: /',
+      ...appPaths.map((a) => `Disallow: ${a}/`),
+      '',
+    ].join('\n'))
+  })
+
   // The agent's doctor probes this before pairing. Wrapped like every other
   // async handler: an unwrapped rejection here would take the whole process down.
   app.get('/api/agent/health', wrap(async (req, res) => {
